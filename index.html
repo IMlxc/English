@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172333" />
+  <title>Wordroom | 考研英语词库</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="返回今日学习">
+        <span class="brand-mark">W</span>
+        <span><strong>WORDROOM</strong><small>考研英语词库</small></span>
+      </a>
+      <div class="top-search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索单词、释义或词根" autocomplete="off" />
+        <span class="search-count" id="searchCount">4006</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+        <button class="avatar" id="resetBtn" type="button" title="清除本机学习记录" aria-label="清除本机学习记录">LX</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading"><span>学习范围</span><span class="eyebrow">COLLECTION</span></div>
+        <div class="level-switch" role="tablist" aria-label="词汇阶段">
+          <button class="level-btn active" data-level="全部" type="button">全部</button>
+          <button class="level-btn" data-level="中级" type="button">中级</button>
+          <button class="level-btn" data-level="高级" type="button">高级</button>
+        </div>
+
+        <label class="field-label" for="unitSelect">词根 / 单元</label>
+        <select id="unitSelect" class="select-field"><option value="全部">全部单元</option></select>
+
+        <div class="side-heading spaced"><span>今日节奏</span><span class="goal-value" id="goalValue">40 词</span></div>
+        <div class="goal-control">
+          <button class="step-btn" id="goalDown" type="button" aria-label="减少每日目标">−</button>
+          <div class="goal-track"><span id="goalFill"></span></div>
+          <button class="step-btn" id="goalUp" type="button" aria-label="增加每日目标">+</button>
+        </div>
+        <p class="helper-text">按自己的节奏推进，目标会自动保存在本机。</p>
+
+        <div class="side-heading spaced"><span>学习模式</span><span class="eyebrow">MODE</span></div>
+        <div class="mode-list">
+          <button class="mode-btn active" data-mode="learn" type="button"><span class="mode-icon">◈</span><span><b>翻卡学习</b><small>看词 → 回忆释义</small></span></button>
+          <button class="mode-btn" data-mode="quiz" type="button"><span class="mode-icon">?</span><span><b>快速自测</b><small>先想答案再揭晓</small></span></button>
+          <button class="mode-btn" data-mode="browse" type="button"><span class="mode-icon">≡</span><span><b>词库浏览</b><small>按单元检索复习</small></span></button>
+        </div>
+
+        <div class="sidebar-footer"><span class="status-dot"></span><span>学习记录仅保存在此设备</span></div>
+      </aside>
+
+      <section class="study-column">
+        <div class="section-topline">
+          <div><span class="eyebrow">TODAY'S DESK</span><h1>今天，记住一点点。</h1></div>
+          <div class="date-chip" id="dateChip"></div>
+        </div>
+
+        <div class="study-card" id="studyCard">
+          <div class="card-topline"><span class="tag" id="levelTag">中级</span><span class="unit-label" id="unitLabel">un-: not; reverse</span><span class="card-index" id="cardIndex">01 / 40</span></div>
+          <div class="word-stage" id="wordStage" role="button" tabindex="0" aria-label="点击翻转卡片">
+            <span class="word-kicker" id="wordKicker">WORD 0001</span>
+            <h2 id="wordText">unemployment</h2>
+            <div class="meaning-panel" id="meaningPanel"><span class="meaning-label">CORE MEANING</span><p id="meaningText">n. 失业人数，失业率；失业，失业状态</p></div>
+            <p class="flip-hint" id="flipHint">点击卡片显示释义</p>
+          </div>
+          <div class="card-actions">
+            <button class="ghost-action" id="skipBtn" type="button"><span>↻</span>稍后再来</button>
+            <button class="primary-action" id="revealBtn" type="button"><span>◉</span><span id="revealText">显示释义</span></button>
+            <button class="know-action" id="knowBtn" type="button"><span>✓</span>我会了</button>
+          </div>
+        </div>
+
+        <div class="study-meta">
+          <div class="mini-stat"><span class="stat-icon coral">↗</span><div><b id="learnedToday">0</b><span>今日已掌握</span></div></div>
+          <div class="mini-stat"><span class="stat-icon mint">↻</span><div><b id="reviewCount">0</b><span>待复习</span></div></div>
+          <div class="mini-stat"><span class="stat-icon gold">◎</span><div><b id="streakCount">0</b><span>连续学习天数</span></div></div>
+        </div>
+
+        <section class="browse-section" id="browseSection">
+          <div class="browse-heading"><div><span class="eyebrow">WORD INDEX</span><h3>词库索引</h3></div><span id="browseCount">4006 个词条</span></div>
+          <div class="word-grid" id="wordGrid"></div>
+          <button class="load-more" id="loadMore" type="button">加载更多词条</button>
+        </section>
+      </section>
+
+      <aside class="right-rail">
+        <section class="progress-panel">
+          <div class="panel-heading"><span>今日进度</span><button class="small-icon" id="focusBtn" type="button" title="跳转到当前词">↗</button></div>
+          <div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><span>完成度</span></div></div>
+          <div class="progress-copy"><b><span id="progressDone">0</span> / <span id="progressGoal">40</span> 词</b><span>保持轻量，持续就好。</span></div>
+          <div class="progress-bar"><span id="progressBar"></span></div>
+        </section>
+
+        <section class="queue-panel">
+          <div class="panel-heading"><span>待复习</span><span class="queue-count" id="queueCount">0</span></div>
+          <div class="queue-list" id="queueList"><div class="empty-state">还没有待复习词条<br><small>今天学过的词会在之后回来</small></div></div>
+        </section>
+
+        <section class="tip-panel"><span class="tip-mark">“</span><p>先回忆，再看答案。每次多想两秒，记忆会更牢。</p><span class="tip-line"></span><small>WORDROOM NOTE</small></section>
+      </aside>
+    </main>
+  </div>
+  <script src="vocab-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
